@@ -1,0 +1,46 @@
+using JokeApi.Models;
+using JokeApi.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace JokeApi.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class JokeController : ControllerBase
+    {
+        private readonly JokeService _service;
+
+        public JokeController(JokeService service)
+        {
+            _service = service;
+        }
+
+        [HttpGet]
+        public IActionResult GetAll() => Ok(_service.GetAll());
+
+        [HttpGet("random")]
+        public IActionResult GetRandom() => Ok(_service.GetRandom());
+
+        [HttpPost]
+        public IActionResult Add([FromBody] Joke joke)
+        {
+            if (string.IsNullOrEmpty(joke.Content))
+            {
+                return BadRequest("Joke content cannot be empty.");
+            }
+
+            _service.Add(joke);
+            return Ok(joke);
+        }
+
+        [HttpDelete("{id}")]
+        public IActionResult Delete(int id)
+        {
+            if (!_service.Delete(id))
+            {
+                return NotFound();
+            }
+            return NoContent();
+        }
+    }
+}
