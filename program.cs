@@ -1,10 +1,17 @@
 using JokeApi.Services;
+using JokeApi.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddSingleton<JokeService>(); // 注入 JokeService
+builder.Services.AddScoped<JokeService>(); // 注入 JokeService
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddDbContext<AppDbContext>(options => 
+    options.UseSqlite("Data Source=jokes.db")); // 使用 SQLite 
+
+
 
 var app = builder.Build();
 

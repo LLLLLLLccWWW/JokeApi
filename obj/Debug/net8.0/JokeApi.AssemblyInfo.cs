@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("JokeApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+30b6dde89ccd07f524446172655df744eb7b7b52")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+07a66dace6e197f64da2ce58d995f023c2b14cd2")]
 [assembly: System.Reflection.AssemblyProductAttribute("JokeApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("JokeApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
