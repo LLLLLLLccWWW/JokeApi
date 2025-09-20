@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>Joke API 測試</title>
+</head>
+<body>
+  <h1>Joke API 測試頁面</h1>
+
+  <h2>新增笑話</h2>
+  <input type="text" id="jokeInput" placeholder="輸入笑話內容">
+  <button onclick="addJoke()">新增</button>
+
+  <h2>所有笑話</h2>
+  <button onclick="loadJokes()">重新載入</button>
+  <ul id="jokeList"></ul>
+
+  <script>
+    const baseUrl = "http://localhost:5166/api/joke"; // 改成你的 API port
+
+    // 載入所有笑話
+    async function loadJokes() {
+      const res = await fetch(baseUrl);
+      const jokes = await res.json();
+      const list = document.getElementById("jokeList");
+      list.innerHTML = "";
+      jokes.forEach(joke => {
+        const li = document.createElement("li");
+        li.textContent = `${joke.id}: ${joke.content} `;
+
+        // 建立刪除按鈕
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "刪除";
+        delBtn.onclick = () => deleteJoke(joke.id);
+
+        li.appendChild(delBtn);
+        list.appendChild(li);
+      });
+    }
+
+    // 新增笑話
+    async function addJoke() {
+      const input = document.getElementById("jokeInput");
+      const content = input.value.trim();
+      if (!content) {
+        alert("請輸入笑話內容！");
+        return;
+      }
+
+      const res = await fetch(baseUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content })
+      });
+
+      if (res.ok) {
+        input.value = "";
+        await loadJokes();
+      } else {
+        alert("新增失敗");
+      }
+    }
+
+    // 刪除笑話
+    async function deleteJoke(id) {
+      if (!confirm("確定要刪除這個笑話嗎？")) return;
+
+      const res = await fetch(`${baseUrl}/${id}`, {
+        method: "DELETE"
+      });
+
+      if (res.ok) {
+        alert("刪除成功！");
+        await loadJokes();
+      } else {
+        alert("刪除失敗！");
+      }
+    }
+
+    // 頁面載入時自動載入笑話
+    loadJokes();
+  </script>
+</body>
+</html>
