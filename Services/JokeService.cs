@@ -68,5 +68,13 @@ namespace JokeApi.Services
             _context.SaveChanges();
             return true;
         }
+
+        public Joke? GetById(int id) => _context.Jokes.FirstOrDefault(j => j.Id == id);
+        public void Update(Joke joke)
+        {
+            _context.Jokes.Update(joke);
+            _context.SaveChanges();
+        }
+        
     }
 }

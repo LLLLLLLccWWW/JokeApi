@@ -33,7 +33,13 @@
         delBtn.textContent = "刪除";
         delBtn.onclick = () => deleteJoke(joke.id);
 
+        // 建立編輯按鈕
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "編輯";
+        editBtn.onclick = () => editJoke(joke.id,joke.content);
+
         li.appendChild(delBtn);
+        li.appendChild(editBtn);
         list.appendChild(li);
       });
     }
@@ -76,6 +82,33 @@
         alert("刪除失敗！");
       }
     }
+
+    // 編輯笑話
+    async function editJoke(id,oldContent) {
+        const newContent = prompt("請輸入新的笑話內容：", oldContent);
+        if(!newContent || newContent.trim() === oldContent) return;
+
+        const res = await fetch(`${baseUrl}/${id}`,{
+            method:"PUT",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({content:newContent.trim()})
+        });
+
+        if(res.ok){
+            alert("更新成功");
+            try{
+                await loadJokes();
+            }
+            catch (error) {
+                console.error("重新載入失敗", error);
+                alert("更新成功，但重新載入失敗");
+            }
+        } else {
+            alert("更新失敗");
+        }
+
+    } 
+
 
     // 頁面載入時自動載入笑話
     loadJokes();

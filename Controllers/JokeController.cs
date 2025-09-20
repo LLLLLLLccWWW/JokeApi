@@ -42,5 +42,19 @@ namespace JokeApi.Controllers
             }
             return NoContent();
         }
+
+        [HttpPut("{id}")]
+        public IActionResult Update(int id, Joke updatedJoke)
+        {
+            var joke = _service.GetById(id);
+            if (joke == null)
+            {
+                return NotFound();
+            }
+
+            joke.Content = updatedJoke.Content;
+            _service.Update(joke);
+            return Ok(joke);
+        }
     }
 }
