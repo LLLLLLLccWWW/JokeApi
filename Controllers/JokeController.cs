@@ -56,5 +56,11 @@ namespace JokeApi.Controllers
             _service.Update(joke);
             return Ok(joke);
         }
+        [HttpGet("search")]
+        public IActionResult Search(string keyword)
+        {
+            var jokes = _service.Search(keyword);
+            return Ok(jokes);
+        }
     }
 }

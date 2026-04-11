@@ -75,6 +75,11 @@ namespace JokeApi.Services
             _context.Jokes.Update(joke);
             _context.SaveChanges();
         }
-        
+        public List<Joke> Search(string keyword)
+        {
+            return _context.Jokes
+                .Where(j => j.Content.Contains(keyword))
+                .ToList();
+        }
     }
 }

@@ -11,6 +11,11 @@
   <input type="text" id="jokeInput" placeholder="輸入笑話內容">
   <button onclick="addJoke()">新增</button>
 
+  <h2>搜尋笑話</h2>
+  <input type="text" id="searchInput" placeholder="輸入關鍵字">
+  <button onclick="searchJokes()">搜尋</button>
+  <button onclick="loadJokes()">顯示全部</button>
+
   <h2>所有笑話</h2>
   <button onclick="loadJokes()">重新載入</button>
   <ul id="jokeList"></ul>
@@ -19,29 +24,12 @@
     const baseUrl = "http://localhost:5166/api/joke"; // 改成你的 API port
 
     // 載入所有笑話
-    async function loadJokes() {
-      const res = await fetch(baseUrl);
-      const jokes = await res.json();
-      const list = document.getElementById("jokeList");
-      list.innerHTML = "";
-      jokes.forEach(joke => {
-        const li = document.createElement("li");
-        li.textContent = `${joke.id}: ${joke.content} `;
+    async function loadJokes()
+    {
+        const res = await fetch(baseUrl);
+        const jokes = await res.json();
 
-        // 建立刪除按鈕
-        const delBtn = document.createElement("button");
-        delBtn.textContent = "刪除";
-        delBtn.onclick = () => deleteJoke(joke.id);
-
-        // 建立編輯按鈕
-        const editBtn = document.createElement("button");
-        editBtn.textContent = "編輯";
-        editBtn.onclick = () => editJoke(joke.id,joke.content);
-
-        li.appendChild(delBtn);
-        li.appendChild(editBtn);
-        list.appendChild(li);
-      });
+        renderJokes(jokes);
     }
 
     // 新增笑話
@@ -108,6 +96,46 @@
         }
 
     } 
+
+    // 搜尋笑話
+    async function searchJokes() {
+      const keyword = document.getElementById("searchInput").value.trim();
+      if (!keyword) {
+        alert("請輸入搜尋關鍵字！");
+        return;
+      }
+
+      const res = await fetch(`${baseUrl}/search?keyword=${encodeURIComponent(keyword)}`);
+      if (res.ok) {
+        const jokes = await res.json();
+        renderJokes(jokes);
+      } else {
+        alert("搜尋失敗！");
+      }
+    }
+
+    function renderJokes(jokes)
+    {
+        const list = document.getElementById("jokeList");
+        list.innerHTML = "";
+
+        jokes.forEach(joke => {
+            const li = document.createElement("li");
+            li.textContent = `${joke.id}: ${joke.content} `;
+
+            const delBtn = document.createElement("button");
+            delBtn.textContent = "刪除";
+            delBtn.onclick = () => deleteJoke(joke.id);
+
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "編輯";
+            editBtn.onclick = () => editJoke(joke.id, joke.content);
+
+            li.appendChild(delBtn);
+            li.appendChild(editBtn);
+            list.appendChild(li);
+        });
+    }
 
 
     // 頁面載入時自動載入笑話
